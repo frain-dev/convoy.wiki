@@ -82,7 +82,7 @@ We will be using [Smokescreen](https://github.com/stripe/smokescreen) which was 
 6. Now all requests sent from your Convoy instance would be routed through the connect proxy and any user that tries to send a request to your internal services would be blocked.
 7. In this current setup you would have only one IP address, but if you would like to scale your setup you would need to create multiple connect proxy servers, put them behind a load balancer and send all outgoing webhook requests to the load balancer.
 
-![Traffic flow overview](/blog-assets/configuting-static-ips-traffic-overview.png)
+![Traffic flow overview](https://getconvoy.io/blog-assets/configuting-static-ips-traffic-overview.png)
 Traffic flow overview
 
 # Conclusion
