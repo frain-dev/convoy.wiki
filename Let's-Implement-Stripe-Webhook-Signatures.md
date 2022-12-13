@@ -182,5 +182,4 @@ Another useful benefit of Advanced Signatures is we can stop using our API Keys 
 4. Set the new webhook secret in your apps. 🎉
 
 ### Conclusion
-
-In this article, we showed how to implement Stripe-Like webhooks and build them in a backward-compatible fashion with your current implementation. We shipped this feature to Convoy OSS and Cloud. You can sign up [here](https://dashboard.getconvoy.io) to get started!
+In this post, we have implemented Stripe Webhook Signatures and built them to be backwards-compatible with current implementations. If this sounds interesting to you and your team, why not go ahead to try it out with [Convoy OSS](https://github.com/frain-dev/convoy) or [Convoy Cloud](https://dashboard.getconvoy.io/signup) and give us your feedback on [slack](https://convoy-community.slack.com/join/shared_invite/zt-xiuuoj0m-yPp~ylfYMCV9s038QL0IUQ#/shared-invite/email)
