@@ -74,26 +74,26 @@ You can benefit from all these features by using Convoy. Let’s implement them 
     ![Screenshot 2022-12-14 at 8.17.17 AM.png](https://getconvoy.io/blog-assets/pagerduty-project.png)
 
 - Create Endpoint
-
+    We create the endpoint for the consumer.
     ```json [Sample Payload]
     {
       "advanced_signatures": true,
-      "description": "string",
+      "description": "webhook consumer default endpoint",
       "name": "webhooks consumer",
       "url": "https://webhook.site/5cedac32-3e9a-4a3b-a68d-3a70a1cdc5c7"
     }
     ```
 
-    ```bash[Bash]
+    ```bash [Bash]
     $ curl \
         --request POST \
         --data @endpoint.json \
         -H "Content-Type: application/json" \
-    	-H "Authorization: {insert-api-key}" \
+        -H "Authorization: {insert-api-key}" \
         "http://dashboard.getconvoy.io/api/v1/projects/{projectID}/endpoints"
     ```
 
-    ```json[Response]
+    ```json [Response]
     {
       "status": true,
       "message": "Endpoint created successfully",
@@ -123,23 +123,24 @@ You can benefit from all these features by using Convoy. Let’s implement them 
     ```
 
 - Expire Secret
+        At this stage, we demonstrate secrets rotation by expiring old secrets for 2  hours. In this period, Convoy will send two hash digests from the old secret and the new secret till the old secret is completely expired.
 
-    ```json[Sample Payload]
+    ```json [Sample Payload]
     {
     	"expiration": 2
     }
     ```
 
-    ```bash[Bash]
+    ```bash [Bash]
     $ curl \
         --request PUT \
         --data @expire.json \
         -H "Content-Type: application/json" \
-    	-H "Authorization: {insert-api-key}" \
+        -H "Authorization: {insert-api-key}" \
         "http://dashboard.getconvoy.io/api/v1/projects/{projectID}/endpoints/{endpointID}/expire_secret"
     ```
 
-    ```json[Response]
+    ```json [Response]
     {
       "status": true,
       "message": "endpoint secret expired successfully",
@@ -175,11 +176,11 @@ You can benefit from all these features by using Convoy. Let’s implement them 
     }
     ```
 
-    At this stage, we demonstrate secrets rotation by expiring old secrets for 2  hours. In this period, Convoy will send two hash digests from the old secret and the new secret till the old secret is expired.
 
 - Create Subscription
+        At this stage, our endpoint subscribes to receive events. First, we subscribe to certain event types specifically - `service.created`, `service.updated`, & `service.deleted`. Next, we subscribe to service events where one team `id` equals `PFCVPS0`. This step represents one of the core implementations of PagerDuty V3 Webhooks implemented easily in Convoy.
 
-    ```json[Sample Payload]
+    ```json [Sample Payload]
     {
       "name": "webhooks consumer subscription",
       "endpoint_id": "{insert-endpoint-id}",
@@ -202,16 +203,16 @@ You can benefit from all these features by using Convoy. Let’s implement them 
      }
     ```
 
-    ```bash[Bash]
+    ```bash [Bash]
     $ curl \
         --request POST \
         --data @subscription.json \
         -H "Content-Type: application/json" \
-    	-H "Authorization: {insert-api-key}" \
+        -H "Authorization: {insert-api-key}" \
         "http://dashboard.getconvoy.io/api/v1/projects/{projectID}/subscriptions"
     ```
 
-    ```json[Response]
+    ```json [Response]
     {
       "status": true,
       "message": "Subscriptions created successfully",
@@ -245,11 +246,11 @@ You can benefit from all these features by using Convoy. Let’s implement them 
     }
     ```
 
-    At this stage, our endpoint subscribes to receive events. First, we subscribe to certain event types specifically - `service.created`, `service.updated`, & `service.deleted`. Next, we subscribe to service events where one team `id` equals `PFCVPS0`. This step represents one of the core implementations of PagerDuty V3 Webhooks implemented easily in Convoy.
 
 - Send Event.
+    At this stage, we send the events. Convoy allows us send `custom_headers` on the fly for each event sent. This way, we can send specific headers to each endpoint as required. 
 
-    ```json[Sample Payload]
+    ```json [Sample Payload]
     {
     	"endpoint_id": "b2d6e2f4-9c9d-40d0-8cce-daafcc47dd3a",
     	"event_type": "incident.priority_updated",
@@ -286,16 +287,16 @@ You can benefit from all these features by using Convoy. Let’s implement them 
     }
     ```
 
-    ```bash[Bash]
+    ```bash [Bash]
     $ curl \
         --request POST \
         --data @event.json \
         -H "Content-Type: application/json" \
-    	-H "Authorization: {insert-api-key}" \
+        -H "Authorization: {insert-api-key}" \
         "http://dashboard.getconvoy.io/api/v1/projects/{projectID}/events"
     ```
 
-    ```json[Response]
+    ```json [Response]
     {
       "status": true,
       "message": "Endpoint event created successfully",
@@ -345,7 +346,6 @@ You can benefit from all these features by using Convoy. Let’s implement them 
     }
     ```
 
-    At this stage, we send the events. Convoy allows us send `custom_headers` on the fly for each event sent. This way, we can send specific headers to each endpoint as required. 
 
 - Show Deliveries
 
