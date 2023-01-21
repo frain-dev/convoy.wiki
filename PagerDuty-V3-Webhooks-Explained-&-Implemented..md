@@ -69,11 +69,11 @@ Often, webhooks endpoint security relies on the webhook signatures to validate p
 
 You can benefit from all these features by using Convoy. Let’s implement them using a sample project.
 
-- Create Project
+- **Create Project**
 
     ![Screenshot 2022-12-14 at 8.17.17 AM.png](https://getconvoy.io/blog-assets/pagerduty-project.png)
 
-- Create Endpoint
+- **Create Endpoint** <br />
     We create the endpoint for the consumer.
     ```json [Sample Payload]
     {
@@ -122,7 +122,7 @@ You can benefit from all these features by using Convoy. Let’s implement them 
     }
     ```
 
-- Expire Secret
+- **Expire Secret** <br />
         At this stage, we demonstrate secrets rotation by expiring old secrets for 2  hours. In this period, Convoy will send two hash digests from the old secret and the new secret till the old secret is completely expired.
 
     ```json [Sample Payload]
@@ -177,7 +177,7 @@ You can benefit from all these features by using Convoy. Let’s implement them 
     ```
 
 
-- Create Subscription
+- **Create Subscription** <br />
         At this stage, our endpoint subscribes to receive events. First, we subscribe to certain event types specifically - `service.created`, `service.updated`, & `service.deleted`. Next, we subscribe to service events where one team `id` equals `PFCVPS0`. This step represents one of the core implementations of PagerDuty V3 Webhooks implemented easily in Convoy.
 
     ```json [Sample Payload]
@@ -247,7 +247,7 @@ You can benefit from all these features by using Convoy. Let’s implement them 
     ```
 
 
-- Send Event.
+- **Send Event** <br />
     At this stage, we send the events. Convoy allows us send `custom_headers` on the fly for each event sent. This way, we can send specific headers to each endpoint as required. 
 
     ```json [Sample Payload]
@@ -347,7 +347,7 @@ You can benefit from all these features by using Convoy. Let’s implement them 
     ```
 
 
-- Show Deliveries
+- **Show Deliveries** <br />
 
     ![Screenshot 2022-12-19 at 1.57.49 PM.png](https://getconvoy.io/blog-assets/pagerduty-dashboard.png)
 
