@@ -15,8 +15,6 @@
 Webhooks are known as reverse APIs because they reverse the usual flow of communication. So, instead of the client requesting data from the server(APIs), the server sends data to the client when a specific event occurs(Webhooks).
 Now that you know this, let us dive into today's agenda!
 
-![Let's get started Gif](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/ikn56qtol6lkgdh6yc2c.gif)
-
 ## What are Webhook Gateways?
 A webhook gateway is a webhook management tool that sits between a webhook provider and webhook consumer. It acts as a reverse and forward proxy for webhooks. It can be deployed by both the API provider that sends webhooks and the consumer that receives webhooks to handle webhook events multiplexing and de-multiplexing respectively. 
 
